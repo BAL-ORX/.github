@@ -1,0 +1,14 @@
+# On the default branch (pushes and the daily schedule) the READMEs are regenerated from live
+# GitLab data and committed back. Elsewhere the job only checks that the template renders.
+# Needs a protected, masked GITLAB_TOKEN variable: a BAL-ORX group access token with the
+# Maintainer role and the api scope.
+readme:
+  image: python:3.13-slim
+  script:
+    - pip install --quiet --root-user-action=ignore -r requirements.txt
+    - |
+      if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+        python generate.py --commit
+      else
+        python generate.py
+      fi

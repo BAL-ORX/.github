@@ -1,0 +1,80 @@
+# Source for README.md (GitLab group page) and profile/README.md (GitHub org page).
+# Regenerate both with `python generate.py` after editing this file or README.md.j2.
+#
+# Section keys:
+#   title     heading
+#   label     header of the first column (e.g. Device); omit for no such column
+#   template  show the Template column (default: true)
+#   repos     list of repositories, or `subsections` with the same keys
+#
+# Repo keys:
+#   name      project name
+#   group     GitLab group / GitHub org (default: BAL-ORX)
+#   branch    branch the badges track (default: main)
+#   label     content of the first column
+#   public    the repo is public on GitHub, so the public page links to it (default: false)
+#   badges    use live GitLab badges on the internal page (default: true)
+#
+# Fallbacks, used only where generate.py can't fetch the value from GitLab:
+#   release   latest release (default: _None_)
+#   template  template version (default: _None_)
+#   amd64     amd64 build passes (default: false)
+#   arm64     arm64 build passes (default: false)
+
+sections:
+  - title: Template Repository
+    template: false
+    repos:
+      - name: isaac_ros_ws_template
+        branch: template/main
+        public: true
+        badges: false
+        amd64: true
+        arm64: true
+
+  - title: Device Drivers
+    subsections:
+      - title: OR-X
+        label: Device
+        repos:
+          - name: atracsys_ros
+            label: Atracsys [FusionTrack 500](https://atracsys.com/product/fusiontrack-500/)
+          - name: ge_ultrasound
+            label: GE Healthcare [Logiq E10](https://landing1.gehealthcare.com/logiq-focus.html)
+          - name: isaac_ros_depthai
+            label: Luxonis [OAK 4 D](https://shop.luxonis.com/products/oak-4-d-ea) & [OAK 4 FFC](https://shop.luxonis.com/products/oak-4-ffc)
+          - name: isaac_ros_realsense
+            label: Realsense [D405](https://www.realsenseai.com/products/d405-series/) & [D435i](https://www.realsenseai.com/product-family/430-series/)
+          - name: isaac_ros_resense
+            label: Resense [Hex32](https://www.resense.io/en-en/force-torque-sensors)
+          - name: isaac_ros_xsens_sync
+            label: Xsens [MTi-610](https://www.xsens.com/sensor-modules/xsens-mti-610-imu)
+          - name: isaac_ros_zed
+            label: StereoLabs [ZED 2](https://www.stereolabs.com/en-ch/products/zed-2) & [ZED Mini](https://www.stereolabs.com/en-eu/store/products/zed-mini)
+
+      # maintained by BAL-ROCS; the CI token has no access there, so values below are kept by hand
+      - title: ROCS
+        label: Device
+        repos:
+          - name: isaac_ros_vicon
+            group: BAL-ROCS
+            label: Vicon [Vero 1.3](https://www.vicon.com/hardware/cameras/vero-family/)
+            template: 0.6.0
+            amd64: true
+            arm64: false
+
+  - title: Support Packages
+    label: Functionality
+    repos:
+      - name: atracsys_marker_calibration
+        label: "- Marker calibration for IR-tracker <br> - Hand-eye calibration for ultrasound probes"
+      - name: isaac_ros_atracsys_synchronization
+      - name: isaac_ros_workspace
+        label: generic workspace for visualization and debug
+
+# Not listed yet.
+# Plugins (included as submodules or apt packages from the internal registry):
+#   atracsys_msgs, data_annotation_msgs, rqt_atracsys, rqt_bag_recorder,
+#   rqt_data_annotator, rqt_marker_viewer, rviz_marker_viewer, synchronization_msgs
+# To be reviewed before listing:
+#   isaac_ros_franka, isaac_ros_lbr_stack, v4l2_input_ros
